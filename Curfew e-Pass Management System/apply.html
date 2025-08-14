@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for e-Pass - e-Pass System</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .apply-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-header i {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .form-control {
+            padding: 12px;
+            border-radius: 5px;
+            color: #333;
+            background-color: #fff;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus {
+            color: #333;
+            background-color: #fff;
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+        }
+        .form-group label {
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .input-group-text {
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            color: #495057;
+        }
+        .btn-submit {
+            padding: 12px;
+            font-weight: 600;
+            width: 100%;
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .loading-spinner {
+            display: none;
+            margin-right: 8px;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .success-message h4 {
+            color: #155724;
+        }
+        .text-muted {
+            color: #6c757d !important;
+        }
+        select.form-control {
+            color: #333;
+        }
+        textarea.form-control {
+            color: #333;
+            min-height: 100px;
+        }
+        @media (max-width: 576px) {
+            .apply-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">e-Pass System</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="status.html">Check Status</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="apply-container">
+            <div class="form-header">
+                <i class="fas fa-file-alt"></i>
+                <h2>Apply for e-Pass</h2>
+                <p class="text-muted">Fill in the details to apply for your e-Pass</p>
+            </div>
+            
+            <form id="applyForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        </div>
+                        <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        </div>
+                        <input type="email" class="form-control" id="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                        </div>
+                        <textarea class="form-control" id="address" rows="3" placeholder="Enter your complete address" required></textarea>
+                    </div>
+                    <div class="error-message" id="addressError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Reason for Travel</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
+                        </div>
+                        <select class="form-control" id="reason" required>
+                            <option value="">Select a reason</option>
+                            <option value="Medical">Medical Emergency</option>
+                            <option value="Essential Work">Essential Work</option>
+                            <option value="Grocery">Grocery Shopping</option>
+                            <option value="Other">Other Essential Services</option>
+                        </select>
+                    </div>
+                    <div class="error-message" id="reasonError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Date of Travel</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                        </div>
+                        <input type="date" class="form-control" id="date" required>
+                    </div>
+                    <div class="error-message" id="dateError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-submit" id="submitButton">
+                        <span class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></span>
+                        Submit Application
+                    </button>
+                </div>
+                
+                <div class="alert alert-danger" id="formError" style="display: none;"></div>
+            </form>
+
+            <div class="success-message alert alert-success" id="successMessage">
+                <i class="fas fa-check-circle fa-2x mb-3"></i>
+                <h4>Application Submitted Successfully!</h4>
+                <p>Your Application ID: <strong id="applicationId"></strong></p>
+                <p>Please save this ID to check your application status later.</p>
+                <button class="btn btn-outline-success mt-3" onclick="window.location.href='status.html'">
+                    Check Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

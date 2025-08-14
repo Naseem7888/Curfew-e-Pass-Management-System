@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Application Status - e-Pass System</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .status-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .status-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status-header i {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .form-control {
+            padding: 12px;
+            border-radius: 5px;
+        }
+        .btn-check {
+            padding: 12px;
+            font-weight: 600;
+            width: 100%;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .loading-spinner {
+            display: none;
+            margin-right: 8px;
+        }
+        .status-card {
+            display: none;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .status-badge {
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        @media (max-width: 576px) {
+            .status-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">e-Pass System</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="apply.html">Apply</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="status-container">
+            <div class="status-header">
+                <i class="fas fa-search"></i>
+                <h2>Check Application Status</h2>
+                <p class="text-muted">Enter your Application ID to check the status</p>
+            </div>
+            
+            <form id="statusForm">
+                <div class="form-group">
+                    <label for="applicationId">Application ID</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                        </div>
+                        <input type="text" class="form-control" id="applicationId" placeholder="Enter your Application ID" required>
+                    </div>
+                    <div class="error-message" id="idError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-check" id="checkButton">
+                        <span class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></span>
+                        Check Status
+                    </button>
+                </div>
+            </form>
+
+            <div class="status-card card" id="statusResult">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="status-badge badge" id="statusBadge"></span>
+                    </div>
+                    <div class="application-details">
+                        <h5 class="card-title">Application Details</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Name:</strong> <span id="applicantName"></span></p>
+                                <p><strong>Email:</strong> <span id="applicantEmail"></span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Reason:</strong> <span id="travelReason"></span></p>
+                                <p><strong>Date:</strong> <span id="travelDate"></span></p>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <p><strong>Address:</strong> <span id="applicantAddress"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger mt-3" id="errorMessage" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
